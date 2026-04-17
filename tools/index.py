@@ -15,13 +15,13 @@ import json
 import os
 import sys
 import time
-import hashlib
+
 from pathlib import Path
 from datetime import datetime, timezone
 
-INDEX_DIR = Path.home() / ".hermes" / "s3index"
+INDEX_DIR = Path(os.environ.get("S3FILES_INDEX_DIR", str(Path.home() / ".hermes" / "s3index")))
 INDEX_FILE = INDEX_DIR / "file_index.json"
-S3FILES_MOUNT = Path("/mnt/s3files")
+S3FILES_MOUNT = Path(os.environ.get("S3FILES_MOUNT_PATH", "/mnt/s3files"))
 
 CATEGORIES = {
     "documents": ["md", "txt", "pdf", "doc", "docx", "rst", "html", "csv", "json", "yaml", "yml", "toml", "xml"],
