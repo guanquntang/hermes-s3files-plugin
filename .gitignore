@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.env
+.env.*
+*.secret
+*.key
+*.pem
+.DS_Store
+*.swp
+*.swo
+*~

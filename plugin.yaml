@@ -1,0 +1,32 @@
+name: s3files
+description: "Mount S3 buckets as local file systems via AWS S3 Files (NFS) for seamless file access"
+version: "2.0.0"
+author: "Allen Tang"
+license: "MIT"
+type: toolset
+repository: "https://github.com/guanquntang/hermes-s3files-plugin"
+
+# Plugin configuration
+config:
+  default_mount_path: /mnt/s3files
+
+# Dependencies — amazon-efs-utils is installed at runtime via s3files_setup
+dependencies: []
+
+# Features
+features:
+  - s3files_mount      # Mount S3 Files systems as local NFS directories
+  - s3files_unmount    # Unmount S3 Files mount points
+  - s3files_status     # View all mounted S3 file systems
+  - s3files_setup      # Install amazon-efs-utils and verify prerequisites
+
+# Documentation
+docs:
+  setup_url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files.html"
+  examples:
+    - name: "Setup prerequisites"
+      description: "Use s3files_setup to install amazon-efs-utils and verify AWS access"
+    - name: "Mount a file system"
+      description: "Use s3files_mount with a file system ID to mount as a local directory"
+    - name: "Check status"
+      description: "Use s3files_status to see all mounted S3 file systems"
